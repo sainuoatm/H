@@ -1,0 +1,35 @@
+name: H
+options:
+  bundleIdPrefix: com.huahua
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  H:
+    type: application
+    platform: iOS
+    sources:
+      - H
+    info:
+      path: H/Info.plist
+      properties:
+        CFBundleDisplayName: H
+        CFBundleName: H
+        CFBundleShortVersionString: "0.1.0"
+        CFBundleVersion: "1"
+        UILaunchStoryboardName: ""
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        UIBackgroundModes:
+          - audio
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.huahua.H
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGNING_ALLOWED: NO
