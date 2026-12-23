@@ -10,9 +10,16 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
+
+      - name: Select latest Xcode
+        run: |
+          ls /Applications | grep Xcode
+          sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+          xcodebuild -version
+          swift --version
 
       - name: Install XcodeGen
         run: brew install xcodegen
@@ -42,4 +49,4 @@ jobs:
           TAG="v${VERSION}-build.${{ github.run_number }}"
           gh release create "$TAG" H-unsigned.ipa \
             --title "H $TAG" \
-            --notes "Unsigned IPA built from commit ${{ github.sha }}. Sign with SideStore/AltStore before installing. Requires iOS 17+."
+            --notes "Unsigned IPA built from commit ${{ github.sha }}. Sign with SideStore/AltStore before installing. Requires iOS 27+."

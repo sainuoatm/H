@@ -9,6 +9,8 @@
   点开即用自制内核全屏播放（倍速、旋转、画中画、后台音频）
 - **字幕是开关**：默认关，纯净播放；打开才启动识别
 
+最低支持 **iOS 27.0**，使用最新 Swift（6.x 语言模式），不做向下兼容。
+
 ## 路线图
 
 - **v0.1**：浏览器骨架 + 视频嗅探 + 自制播放器内核，字幕引擎留接口
@@ -18,7 +20,7 @@
 ## 构建
 
 GitHub Actions 在 push 到 main 时自动构建未签名 IPA 并发布 Release
-（`H-unsigned.ipa`），用 SideStore/AltStore 自签安装，要求 iOS 17+。
+（`H-unsigned.ipa`），用 SideStore/AltStore 自签安装，要求 iOS 27+。
 
 本地构建：`brew install xcodegen && xcodegen generate` 后用 Xcode 打开 `H.xcodeproj`。
 
